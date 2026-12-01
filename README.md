@@ -14,12 +14,12 @@ ensure framezero_bridge
 ensure piercer_errorwatch   # as early as possible: it only sees what happens after it starts
 ```
 
-In-game permission: groups in `config.lua` (via `framezero_bridge`), or ACE:
+In-game permission: groups in `config/server.lua` (via `framezero_bridge`), or ACE:
 `add_ace group.admin piercer_errorwatch.use allow`.
 
 ## Language
 
-- `Config.Locale = 'pt-br'` or `'en'` (`config.lua`) sets the language of the server console, the admin
+- `Config.Locale = 'pt-br'` or `'en'` (`config/general.lua`) sets the language of the server console, the admin
   notifications and the default language of the NUI and web panel.
 - Each person can switch language with the selector at the top of the NUI/panel; the choice is remembered in that browser.
 - All texts live in `locales/pt-br.json` and `locales/en.json`, shared by the server and the UI.
@@ -40,7 +40,7 @@ status. Tick the ones you want (or "Select visible") and click **Apply**; **Remo
 
 - The shim is added as a marked block right after `fx_version`, so it is always the 1st `client_script`. A `fxmanifest.lua.errorwatch.bak` backup of the original is written once. **Remove** deletes only that block, keeping later manual edits.
 - **Ignore** takes a resource out of the injection list (saved in `data/injector.json`).
-- Never touched: errorwatch itself, the `protected`/`protectedGroups` from `config.lua`, **escrow** resources (signed; editing breaks them) and resources without a `client_script`.
+- Never touched: errorwatch itself, the `protected`/`protectedGroups` from `config/server.lua`, **escrow** resources (signed; editing breaks them) and resources without a `client_script`.
 - After applying, the server runs `refresh`; you must **restart the resource** for it to take effect (and errorwatch must start before it). `Config.Injector.allowRestart = true` enables the "restart afterwards" option.
 - From the web panel it only works if `Config.Injector.allowFromWeb = true`. Turn it off if you expose the panel on the network.
 
@@ -76,5 +76,9 @@ Console: `errorwatch_status`.
 
 ## Settings
 
-- `config_shared.lua`: error/warning patterns, ignored lines, grouping window, client sending.
-- `config.lua`: language, permissions, entry limit, notifications, client report rate limit, injector.
+- `config/general.lua`: default language (`Config.Locale`), error/warning patterns, ignored lines, grouping window, client batch sending.
+- `config/server.lua`: permissions (`Config.Permissions`), entry limit, notifications, client report rate limit, injector.
+
+## License
+
+See [LICENSE.md](LICENSE.md). © FrameZero / PIERCER. All rights reserved.
