@@ -13,12 +13,12 @@ ensure framezero_bridge
 ensure piercer_errorwatch   # o mais cedo possível: só enxerga o que acontece depois que ele sobe
 ```
 
-Permissão in-game: grupos em `config.lua` (via `framezero_bridge`), ou ACE:
+Permissão in-game: grupos em `config/server.lua` (via `framezero_bridge`), ou ACE:
 `add_ace group.admin piercer_errorwatch.use allow`.
 
 ## Idioma
 
-- `Config.Locale = 'pt-br'` ou `'en'` (`config.lua`) define o idioma do console do servidor, das notificações aos admins e o idioma padrão da NUI e do painel web.
+- `Config.Locale = 'pt-br'` ou `'en'` (`config/general.lua`) define o idioma do console do servidor, das notificações aos admins e o idioma padrão da NUI e do painel web.
 - Cada pessoa pode trocar o idioma no seletor no topo da NUI/painel; a escolha fica salva naquele navegador.
 - Todos os textos ficam em `locales/pt-br.json` e `locales/en.json`, compartilhados pelo servidor e pela interface. Para adicionar um idioma: copie o `en.json`, traduza e inclua o código em `LANGS` no `web/index.html`.
 
@@ -37,7 +37,7 @@ status. Você marca os que quer (ou "Selecionar visíveis") e clica em **Aplicar
 
 - O shim entra como bloco marcado logo após `fx_version`, então é sempre o 1º `client_script`. Um backup `fxmanifest.lua.errorwatch.bak` do original é gravado uma vez. **Remover** apaga só o bloco, preservando edições manuais.
 - **Ignorar** tira o resource da lista de aplicação (fica salvo em `data/injector.json`).
-- Nunca recebem o shim: o próprio errorwatch, os `protected`/`protectedGroups` do `config.lua`, resources **escrow** (assinados, editar quebra) e os que não têm `client_script`.
+- Nunca recebem o shim: o próprio errorwatch, os `protected`/`protectedGroups` do `config/server.lua`, resources **escrow** (assinados, editar quebra) e os que não têm `client_script`.
 - Depois de aplicar o servidor roda `refresh`; é preciso **reiniciar o resource** para valer (e o errorwatch deve subir antes dele). `Config.Injector.allowRestart = true` libera a opção "reiniciar depois".
 - Pelo painel web só funciona se `Config.Injector.allowFromWeb = true`. Desligue se expuser o painel na rede.
 
@@ -73,5 +73,9 @@ Console: `errorwatch_status`.
 
 ## Ajustes
 
-- `config_shared.lua`: padrões de erro/aviso, ignorados, janela de agrupamento, envio do client.
-- `config.lua`: idioma, permissões, limite de entradas, notificações, rate limit de reports de client, injetor.
+- `config/general.lua`: idioma padrão (`Config.Locale`), padrões de erro/aviso, ignorados, janela de agrupamento, envio do client.
+- `config/server.lua`: permissões (`Config.Permissions`), limite de entradas, notificações, rate limit de reports de client, injetor.
+
+## Licença
+
+Veja [LICENSE.md](LICENSE.md). © FrameZero / PIERCER. Todos os direitos reservados.
