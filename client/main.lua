@@ -1,10 +1,7 @@
 local RES = GetCurrentResourceName()
 local C = ConfigShared.client
 
----------------------------------------------------------------------
--- Reports de erro do client -> servidor (em lotes, deduplicados)
--- Fontes: shim.lua (evento local), export Report.
----------------------------------------------------------------------
+-- Reports de erro do client -> servidor (em lotes deduplicados via shim.lua e export Report).
 local queue, byKey = {}, {}
 
 local function enqueue(e)
@@ -50,9 +47,7 @@ CreateThread(function()
     end
 end)
 
----------------------------------------------------------------------
--- NUI
----------------------------------------------------------------------
+-- Interface NUI (/errorwatch) e ponte RPC com o servidor
 local isOpen = false
 local pending, counter = {}, 0
 
